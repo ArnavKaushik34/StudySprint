@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1020">
+
+    <title>StudySprint | Smart Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <h2>StudySprint</h2>
+            </div>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <div class="nav-scroll">
+
+                <nav class="navigation">
+
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <span>▦</span> Dashboard
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="logger">
+                        <span>＋</span> Study Logger
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="history">
+                        <span>◷</span> Study History
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="analytics">
+                        <span>▤</span> Analytics
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="goals">
+                        <span>◎</span> Goals
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="profile">
+
+                    <div class="avatar">S</div>
+
+                    <div>
+                        <h4>Student</h4>
+                        <p>Keep improving!</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">Workspace / Dashboard</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <button class="primary-button" id="quick-add">
+                    + Add Session
+                </button>
+
+            </header>
+
+
+            <!-- Dashboard Page -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+                        <h2>Welcome back, Student! 👋</h2>
+                        <p>Small progress every day leads to big results.</p>
+                    </div>
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Study Hours</p>
+                        <h2 id="total-hours">0h</h2>
+                        <span>This week</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Weekly Goal</p>
+                        <h2 id="goal-progress">0%</h2>
+                        <span id="goal-detail">0 / 12 hours</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Active Days</p>
+                        <h2 id="active-days">0</h2>
+                        <span>Out of 7 days</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Needs Revision</p>
+                        <h2 id="weak-subject">--</h2>
+                        <span>Based on confidence</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Progress -->
+                <div class="content-card progress-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Weekly Study Goal</h3>
+                            <p>Track your consistency this week.</p>
+                        </div>
+
+                        <span id="progress-percentage">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-bar"></div>
+                    </div>
+
+                    <p id="remaining-goal">12 hours remaining to reach your goal.</p>
+
+                </div>
+
+
+                <!-- Charts -->
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Study Activity</h3>
+                                <p>Your subject-wise study distribution.</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="subject-chart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Smart Reminders</h3>
+                                <p>Stay consistent with your learning.</p>
+                            </div>
+                        </div>
+
+                        <div id="smart-alerts">
+                            <p>No reminders currently.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Sessions -->
+                <div class="content-card recent-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent Study Sessions</h3>
+                            <p>Your latest learning activities.</p>
+                        </div>
+
+                        <button class="text-button" data-navigate="history">
+                            View All →
+                        </button>
+                    </div>
+
+                    <div id="recent-sessions">
+                        <p class="empty-message">No study sessions recorded yet.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Other pages will be added here -->
+
+            <section class="page" id="logger">
+                <h2>Study Logger</h2>
+                <p>Record your study sessions.</p>
+                <div id="logger-content"></div>
+            </section>
+
+            <section class="page" id="history">
+                <h2>Study History</h2>
+                <p>Review your previous study sessions.</p>
+                <div id="history-content"></div>
+            </section>
+
+            <section class="page" id="analytics">
+                <h2>Subject Analytics</h2>
+                <p>Understand your study patterns.</p>
+            </section>
+
+            <section class="page" id="goals">
+                <h2>Weekly Goals</h2>
+                <p>Set your study targets.</p>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
